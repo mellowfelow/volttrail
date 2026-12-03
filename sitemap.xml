@@ -275,6 +275,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://volttrail.org/product/ultra-bee-road/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image>
+      <image:loc>https://volttrail.org/images/product-ultra-bee-road.jpg</image:loc>
+      <image:title>Ultra Bee L1e – Road Legal</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://volttrail.org/product/lbx/</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>weekly</changefreq>
