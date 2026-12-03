@@ -2617,7 +2617,7 @@ s0.parentNode.insertBefore(s1,s0);
       <button class="faq-q" onclick="toggleFAQ(4)" aria-expanded="false">
         <span>How long does delivery take?</span><span class="faq-icon">+</span>
       </button>
-      <div class="faq-a">In-stock bikes are dispatched within 1–3 business days. Most UK mainland orders arrive within 3–5 business days. Free delivery on all orders. You'll receive tracking by email and SMS.</div>
+      <div class="faq-a">In-stock bikes are dispatched within 1–3 business days. Most UK mainland orders arrive within 3–5 business days. UK mainland delivery is free; delivery to the Scottish Highlands &amp; Islands, Northern Ireland, Isle of Man, Channel Islands, Isle of Wight and Isles of Scilly carries a standard UK courier/freight surcharge, calculated automatically at checkout from your postcode and what's in your order — a complete bike or quad needs crated freight, a replacement battery or charger carries its own heavy-item courier rate, and smaller parts ship at the standard parcel rate. You'll receive tracking by email and SMS.</div>
     </div>
     <div class="faq-item" id="faq-5">
       <button class="faq-q" onclick="toggleFAQ(5)" aria-expanded="false">
@@ -2905,7 +2905,7 @@ s0.parentNode.insertBefore(s1,s0);
       <h2 class="page-h1 section-title">Delivery Information</h2>
       <div class="legal-content" style="margin-top:24px">
         <h3>Free UK Mainland Delivery</h3>
-        <p>All orders to UK mainland addresses are delivered free of charge. Delivery to Scottish Highlands, Northern Ireland, Isle of Man, Channel Islands and other remote areas may incur a surcharge — we will contact you before processing if this applies.</p>
+        <p>All orders to UK mainland addresses are delivered free of charge. Delivery to the Scottish Highlands &amp; Islands, Northern Ireland, Isle of Man, Channel Islands, Isle of Wight and Isles of Scilly carries a standard UK courier/freight surcharge. The fee depends on both your location and what you're ordering — a complete electric bike or quad needs crated freight, a replacement battery or charger carries its own heavy-item courier rate, and smaller parts and accessories ship at the standard parcel rate. Enter your postcode at checkout and the exact fee is calculated automatically and added to your total before you pay.</p>
         <h3>Delivery Timeframes</h3>
         <p>In-stock bikes are dispatched within 1–3 business days. Most orders arrive within 3–5 business days of dispatch. You will receive a tracking link by email and SMS when your order is dispatched.</p>
         <h3>How Bikes Are Delivered</h3>
@@ -4793,7 +4793,7 @@ function removeFromCart(i) {
                 <div class="form-group"><label class="form-label">County (optional)</label><input class="form-input" type="text" placeholder="Greater Manchester"></div>
               </div>
               <div class="form-row">
-                <div class="form-group"><label class="form-label">Postcode *</label><input class="form-input" type="text" required="" placeholder="M1 1AB"></div>
+                <div class="form-group"><label class="form-label">Postcode *</label><input class="form-input" type="text" id="co-postcode" required="" placeholder="M1 1AB" oninput="updateShippingEstimate()" onblur="updateShippingEstimate()"></div>
                 <div class="form-group">
                   <label class="form-label">Country *</label>
                   <select class="form-select" required=""><option>United Kingdom</option></select>
@@ -4843,7 +4843,7 @@ function removeFromCart(i) {
               </div>
               <div class="summary-row"><span>Subtotal</span><strong id="co-subtotal">—</strong></div>
               <div class="summary-row" id="co-discount-row" style="display:none"><span>Discount</span><strong id="co-discount" style="color:var(--volt)">—</strong></div>
-              <div class="summary-row"><span>Delivery</span><strong style="color:var(--volt)">FREE (UK mainland)</strong></div>
+              <div class="summary-row"><span>Delivery</span><strong id="co-shipping" style="color:var(--volt)">FREE (UK mainland)</strong></div>
               <div class="summary-row"><span>VAT (incl.)</span><strong id="co-vat">—</strong></div>
               <div class="summary-total"><span>Total</span><strong id="co-total">—</strong></div>
 
@@ -5660,6 +5660,92 @@ function switchTab(btn, paneId) {
 let _coupon = null; // {code, pct}
 const COUPONS = { 'VOLT10': 10, 'WELCOME5': 5 }; // demo coupon codes
 
+// ── UK SHIPPING ZONES ──
+// UK mainland is free. Non-mainland UK locations (Scottish Highlands & Islands,
+// Northern Ireland, Isle of Man, Channel Islands, Isles of Scilly, Isle of Wight)
+// carry standard UK courier/freight surcharge rates, auto-detected from the postcode
+// the customer enters. The fee also depends on WHAT is being shipped: a complete
+// electric bike/quad needs crated freight (vehicleFee); a replacement battery or
+// charger is heavy and carries its own lithium-battery courier surcharge (batteryFee);
+// everything else (tyres, gear, small parts) ships as a standard parcel (parcelFee).
+const UK_SHIPPING_ZONES = {
+  hi:     { name: 'Scottish Highlands & Islands', parcelFee: 35, batteryFee: 65, vehicleFee: 149 },
+  iow:    { name: 'Isle of Wight',                 parcelFee: 20, batteryFee: 35, vehicleFee: 69  },
+  ni:     { name: 'Northern Ireland',               parcelFee: 35, batteryFee: 65, vehicleFee: 149 },
+  iom:    { name: 'Isle of Man',                    parcelFee: 45, batteryFee: 85, vehicleFee: 199 },
+  ci:     { name: 'Channel Islands',                parcelFee: 55, batteryFee: 99, vehicleFee: 249 },
+  scilly: { name: 'Isles of Scilly',                parcelFee: 45, batteryFee: 85, vehicleFee: 199 }
+};
+let _shippingFee = 0;
+let _shippingZoneName = null;
+
+// Resolve a UK postcode's outward code to a shipping zone key, or null for UK mainland.
+function _ukPostcodeZoneKey(raw) {
+  if(!raw) return null;
+  const pc = raw.toUpperCase().replace(/\s+/g, '');
+  const m = pc.match(/^([A-Z]{1,2})(\d{1,2})/);
+  if(!m) return null;
+  const L = m[1], D = parseInt(m[2], 10);
+  if(L === 'BT') return 'ni';
+  if(L === 'IM') return 'iom';
+  if(L === 'JE' || L === 'GY') return 'ci';
+  if(L === 'TR' && D >= 21 && D <= 25) return 'scilly';
+  if(L === 'PO' && D >= 30 && D <= 41) return 'iow';
+  if(L === 'KW' || L === 'ZE' || L === 'HS' || L === 'IV') return 'hi';
+  if(L === 'PA' && D >= 20 && D <= 78) return 'hi';
+  if(L === 'PH' && D >= 15 && D <= 50) return 'hi';
+  if(L === 'KA' && (D === 27 || D === 28)) return 'hi';
+  if(L === 'AB' && [36, 37, 38, 55, 56].indexOf(D) !== -1) return 'hi';
+  return null;
+}
+
+// Classify a cart line by product name against the catalogue: 'vehicle' (complete
+// bike/quad — needs crated freight), 'battery' (replacement battery/charger — heavy,
+// lithium courier surcharge) or 'part' (standard parcel-shipped accessory).
+function _shippingClassForItem(name) {
+  const clean = (name || '').trim();
+  if(typeof bikes !== 'undefined' && bikes.some(function(p){ return p.name === clean; })) return 'vehicle';
+  if(typeof quads !== 'undefined' && quads.some(function(p){ return p.name === clean; })) return 'vehicle';
+  if(typeof parts !== 'undefined') {
+    const p = parts.find(function(p){ return p.name === clean; });
+    if(p && p.tags && p.tags.indexOf('batteries') !== -1) return 'battery';
+  }
+  return 'part';
+}
+
+// Work out the delivery fee for a given zone and the current cart contents.
+// The heaviest tier present sets the base rate; extra complete bikes/quads beyond
+// the first each add a reduced (consolidated-freight) surcharge on top.
+function _computeShippingFee(zoneKey, grouped) {
+  if(!zoneKey) return 0;
+  const zone = UK_SHIPPING_ZONES[zoneKey];
+  if(!zone) return 0;
+  let vehicleQty = 0, batteryQty = 0;
+  (grouped || []).forEach(function(g) {
+    const cls = _shippingClassForItem(g.name);
+    if(cls === 'vehicle') vehicleQty += g.qty;
+    else if(cls === 'battery') batteryQty += g.qty;
+  });
+  if(vehicleQty > 0) {
+    return zone.vehicleFee + Math.max(0, vehicleQty - 1) * Math.round(zone.vehicleFee * 0.5);
+  }
+  if(batteryQty > 0) {
+    return zone.batteryFee;
+  }
+  return zone.parcelFee;
+}
+
+// Recalculate the delivery fee from the postcode field + current cart, and refresh the order summary.
+function updateShippingEstimate() {
+  const input = document.getElementById('co-postcode');
+  const zoneKey = input ? _ukPostcodeZoneKey(input.value) : null;
+  const zone = zoneKey ? UK_SHIPPING_ZONES[zoneKey] : null;
+  const grouped = (typeof _cartQtyMap === 'function') ? _cartQtyMap() : [];
+  _shippingFee = zoneKey ? _computeShippingFee(zoneKey, grouped) : 0;
+  _shippingZoneName = zone ? zone.name : null;
+  initCheckout();
+}
+
 function _cartQtyMap() {
   // group identical cart items (same name AND colour) into one line with qty
   const map = {};
@@ -5715,15 +5801,25 @@ function initCheckout() {
   } else if(discRow) {
     discRow.style.display = 'none';
   }
-  const total = Math.max(0, sub - discount);
+  const total = Math.max(0, sub - discount) + (sub > 0 ? _shippingFee : 0);
   // VAT is already included in UK retail prices — show the VAT component (1/6 of total)
   const vat = Math.round(total - total / 1.2);
   const subEl = document.getElementById('co-subtotal');
   const vatEl = document.getElementById('co-vat');
   const totEl = document.getElementById('co-total');
+  const shipEl = document.getElementById('co-shipping');
   if(subEl) subEl.textContent = '£' + sub.toLocaleString('en-GB');
   if(vatEl) vatEl.textContent = '£' + vat.toLocaleString('en-GB');
   if(totEl) totEl.textContent = '£' + total.toLocaleString('en-GB');
+  if(shipEl) {
+    if(sub > 0 && _shippingFee > 0) {
+      shipEl.style.color = '';
+      shipEl.textContent = '£' + _shippingFee.toLocaleString('en-GB') + ' (' + _shippingZoneName + ')';
+    } else {
+      shipEl.style.color = 'var(--volt)';
+      shipEl.textContent = 'FREE (UK mainland)';
+    }
+  }
   // Pre-fill Pay in 4 amounts for both methods
   if(typeof _updatePi4Amounts === 'function') {
     _updatePi4Amounts('card');
@@ -5817,7 +5913,6 @@ function handleCheckout(e) {
   }).join('\n');
   let discount = 0;
   if(typeof _coupon !== 'undefined' && _coupon && sub > 0) discount = Math.round(sub * _coupon.pct / 100);
-  const total = Math.max(0, sub - discount);
   const fname = _coField ? _coField('First Name') : '';
   const lname = _coField ? _coField('Last Name')  : '';
   const cEmail = _coField ? _coField('Email Address') : '';
@@ -5827,6 +5922,10 @@ function handleCheckout(e) {
   const city  = _coField ? _coField('Town / City') : '';
   const post  = _coField ? _coField('Postcode') : '';
   const notes = _coField ? _coField('Order Notes (optional)') : '';
+  const shippingZoneKey = _ukPostcodeZoneKey(post);
+  const shippingZone = shippingZoneKey ? UK_SHIPPING_ZONES[shippingZoneKey] : null;
+  const shippingFee = shippingZoneKey ? _computeShippingFee(shippingZoneKey, grouped) : 0;
+  const total = Math.max(0, sub - discount) + shippingFee;
   const payEl = document.querySelector('#checkout-form input[name="payment"]:checked');
   const payValue = payEl ? payEl.value : 'card';
   const payment = payValue === 'bank' ? 'Direct Bank Transfer' : 'Credit / Debit Card';
@@ -5840,7 +5939,10 @@ function handleCheckout(e) {
   body += '\n--- Items ---\n' + lines + '\n';
   body += '\nSubtotal: £' + sub.toLocaleString('en-GB') + '\n';
   if(discount > 0) body += 'Discount (' + _coupon.code + '): -£' + discount.toLocaleString('en-GB') + '\n';
-  body += 'Delivery: FREE (UK mainland)\nTotal: £' + total.toLocaleString('en-GB') + '\n';
+  body += shippingFee > 0
+    ? 'Delivery: £' + shippingFee.toLocaleString('en-GB') + ' (' + shippingZone.name + ')\n'
+    : 'Delivery: FREE (UK mainland)\n';
+  body += 'Total: £' + total.toLocaleString('en-GB') + '\n';
   body += '\n--- Customer ---\n' + fname + ' ' + lname + '\nEmail: ' + cEmail + '\nPhone: ' + phone + '\n';
   body += 'Address: ' + addr1 + (addr2 ? ', ' + addr2 : '') + ', ' + city + ', ' + post + '\n';
   body += '\nPayment method: ' + payment + '\n';
@@ -5965,10 +6067,13 @@ function whatsappCheckout() {
     return '• ' + g.name + (g.colour ? ' (' + g.colour + ')' : '')
       + ' × ' + g.qty + ' — £' + lineTotal.toLocaleString('en-GB');
   }).join('\n');
-  // Discount + total
+  // Discount + shipping + total
   let discount = 0;
   if(_coupon && sub > 0) discount = Math.round(sub * _coupon.pct / 100);
-  const total = Math.max(0, sub - discount);
+  const waShippingZoneKey = _ukPostcodeZoneKey(post);
+  const waShippingZone = waShippingZoneKey ? UK_SHIPPING_ZONES[waShippingZoneKey] : null;
+  const waShippingFee = waShippingZoneKey ? _computeShippingFee(waShippingZoneKey, grouped) : 0;
+  const total = Math.max(0, sub - discount) + waShippingFee;
   const payEl = document.querySelector('#checkout-form input[name="payment"]:checked');
   const waPayValue = payEl ? payEl.value : 'card';
   const payment = waPayValue === 'bank' ? 'Direct Bank Transfer' : 'Credit / Debit Card';
@@ -5984,7 +6089,9 @@ function whatsappCheckout() {
   m += '────────────────\n';
   m += 'Subtotal: £' + sub.toLocaleString('en-GB') + '\n';
   if(discount > 0) m += 'Discount (' + _coupon.code + '): -£' + discount.toLocaleString('en-GB') + '\n';
-  m += 'Delivery: FREE (UK mainland)\n';
+  m += waShippingFee > 0
+    ? 'Delivery: £' + waShippingFee.toLocaleString('en-GB') + ' (' + waShippingZone.name + ')\n'
+    : 'Delivery: FREE (UK mainland)\n';
   m += '*Total: £' + total.toLocaleString('en-GB') + '*\n';
   m += '────────────────\n';
   m += '*Customer:*\n';
