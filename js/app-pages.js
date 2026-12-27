@@ -642,13 +642,13 @@ function _fmtDate(ts) {
 // ── EMAIL PREVIEW (browser-side mirror of emailTemplate.js) ──
 function _buildPreviewHtml(heading, intro, rows, ctaLabel, ctaHref) {
   var rowsHtml = (rows||[]).filter(function(r){ return r.value || r.html; }).map(function(r) {
-    return '<tr>' +
-      '<td style="padding:12px 14px;border-bottom:1px solid #E8E8E8;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1A1A1A;vertical-align:top;width:120px;background:#F7F7F7;">' + _esc(r.label) + '</td>' +
-      '<td style="padding:12px 14px;border-bottom:1px solid #E8E8E8;font-family:' + (r.mono ? 'Courier New,Courier,monospace' : 'Arial,Helvetica,sans-serif') + ';font-size:14px;line-height:1.6;color:#333333;word-break:break-word;">' +
-      (r.html ? r.html : _esc(r.value||'').replace(/\n/g,'<br>')) + '</td></tr>';
+    return '<tr><td style="padding:0;border-bottom:1px solid #E8E8E8;">' +
+      '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1A1A1A;padding:14px 16px 4px 16px;">' + _esc(r.label) + '</div>' +
+      '<div style="font-family:' + (r.mono ? 'Courier New,Courier,monospace' : 'Arial,Helvetica,sans-serif') + ';font-size:14px;line-height:1.6;color:#333333;padding:0 16px 14px 16px;word-break:break-word;">' +
+      (r.html ? r.html : _esc(r.value||'').replace(/\n/g,'<br>')) + '</div>' +
+      '</td></tr>';
   }).join('');
-  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + _esc(heading) + '</title>' +
-    '<style>@media only screen and (max-width:480px){.vt-label-cell{display:block!important;width:100%!important;padding-bottom:4px!important;border-bottom:0!important}.vt-value-cell{display:block!important;width:100%!important;padding-top:0!important}}</style></head>' +
+  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + _esc(heading) + '</title></head>' +
     '<body style="margin:0;padding:0;background:#F4F4F4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F4;"><tr><td align="center" style="padding:32px 16px;">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">' +
     '<tr><td style="background:#1A1A1A;padding:24px 32px;">' +
