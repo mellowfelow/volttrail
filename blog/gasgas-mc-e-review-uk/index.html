@@ -112,19 +112,7 @@ src="https://www.facebook.com/tr?id=885909734522788&ev=PageView&noscript=1"/></n
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <script src="/js/webmcp.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a5eb5854693711d483c2fd5/1ju0va4si';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+<!--Tawk.to loaded on-demand via concierge button-->
 
 </head>
 <body>
@@ -3348,15 +3336,33 @@ s0.parentNode.insertBefore(s1,s0);
   <p class="fca-note">Pay in 4 lets you split your purchase into 4 equal, interest-free instalments — no interest and no fees when paid on time. Pay in 4 is subject to status and a minimum age of 18. Most vehicles sold are for off-road, private land use only and are not road legal without appropriate type approval and DVLA registration.</p>
 </footer>
 
-<!-- ═══ WHATSAPP FLOATING CHAT BUTTON ═══ -->
-<button class="wa-float" aria-label="Chat with us on WhatsApp" onclick="openWhatsAppChat()">
-  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-5 1.3 1.3-4.8-.3-.5C3.4 21 2.7 18.5 2.7 16 2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.3 16 29.3zm7.3-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3 0 1.9 1.4 3.8 1.6 4.1.2.3 2.8 4.3 6.8 6 .9.4 1.7.7 2.3.9.9.3 1.8.2 2.5.1.8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"></path></svg>
-</button>
-<span class="wa-float-label">Chat with us on WhatsApp</span>
-
-
-
-
+<!-- ═══ CONCIERGE BUTTON ═══ -->
+<div class="concierge-wrap" id="concierge">
+  <div class="concierge-menu" id="concierge-menu">
+    <a href="#" class="concierge-item" onclick="openTawkChat();return false">
+      <span class="concierge-icon ci-chat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/></svg></span>
+      <span class="concierge-label">Live Chat</span>
+    </a>
+    <a href="https://wa.me/447838207659?text=Hi%20VoltTrail%20%F0%9F%91%8B%20I%20have%20a%20question" target="_blank" rel="noopener" class="concierge-item">
+      <span class="concierge-icon ci-wa"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-5 1.3 1.3-4.8-.3-.5C3.4 21 2.7 18.5 2.7 16 2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.3 16 29.3zm7.3-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3 0 1.9 1.4 3.8 1.6 4.1.2.3 2.8 4.3 6.8 6 .9.4 1.7.7 2.3.9.9.3 1.8.2 2.5.1.8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg></span>
+      <span class="concierge-label">WhatsApp</span>
+    </a>
+    <a href="mailto:contact@volttrail.org" class="concierge-item">
+      <span class="concierge-icon ci-email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+      <span class="concierge-label">Email Us</span>
+    </a>
+  </div>
+  <button class="concierge-btn" aria-label="Contact us" onclick="toggleConcierge()">
+    <svg class="icon-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.74.45 3.37 1.24 4.79L2 22l5.21-1.24C8.63 21.55 10.26 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.52 0-2.94-.4-4.17-1.1l-.29-.17-3.07.73.73-3.07-.17-.29A7.943 7.943 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>
+    <svg class="icon-close" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+</div>
+<script>
+var _tawkLoaded=false;
+function toggleConcierge(){var b=document.querySelector('.concierge-btn'),m=document.getElementById('concierge-menu');b.classList.toggle('open');m.classList.toggle('open')}
+function openTawkChat(){if(!_tawkLoaded){_tawkLoaded=true;var Tawk_API=window.Tawk_API||{};Tawk_API.onLoad=function(){Tawk_API.maximize()};window.Tawk_API=Tawk_API;var s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/6a5eb5854693711d483c2fd5/1ju0va4si';s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}else if(window.Tawk_API&&window.Tawk_API.maximize){window.Tawk_API.maximize()}toggleConcierge()}
+document.addEventListener('click',function(e){var w=document.getElementById('concierge');if(w&&!w.contains(e.target)){var b=document.querySelector('.concierge-btn'),m=document.getElementById('concierge-menu');if(b&&b.classList.contains('open')){b.classList.remove('open');m.classList.remove('open')}}});
+</script>
 <!-- ── CART SIDE PANEL ── -->
 <div class="cart-panel-overlay" id="cart-panel-overlay" onclick="closeCartPanel()"></div>
 <div class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-label="Shopping cart">

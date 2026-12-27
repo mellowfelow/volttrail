@@ -1483,31 +1483,51 @@ html { overflow-x: hidden; }
 /* When a card contains a SEO link, child buttons/links need higher z-index so they remain clickable */
 .cat-card > *:not(.card-seo-link), .guide-card > *:not(.card-seo-link), .brand-card > *:not(.card-seo-link), .part-cat-card > *:not(.card-seo-link), .product-card > *:not(.card-seo-link) { position: relative; z-index: 2; }
 
-/* ── WHATSAPP FLOATING CHAT BUTTON ── */
-.wa-float {
-  position: fixed; left: 20px; bottom: 20px; z-index: 900;
+/* ── CONCIERGE BUTTON ── */
+.concierge-wrap { position: fixed; left: 20px; bottom: 20px; z-index: 900; }
+.concierge-btn {
   width: 58px; height: 58px; border-radius: 50%;
-  background: #25D366; color: #fff;
+  background: var(--volt); color: var(--bg1);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 20px rgba(0,0,0,0.35);
   cursor: pointer; border: none;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.wa-float:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgba(37,211,102,0.5); }
-.wa-float svg { width: 32px; height: 32px; }
-.wa-float-label {
-  position: fixed; left: 88px; bottom: 34px; z-index: 900;
-  background: var(--bg3); color: var(--white);
-  border: 1px solid var(--border2); border-radius: 20px;
-  padding: 8px 14px; font-size: 13px; font-family: var(--font-c);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-  white-space: nowrap; pointer-events: none;
-  opacity: 0; transform: translateX(8px); transition: opacity 0.2s, transform 0.2s;
+.concierge-btn:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgba(190,255,0,0.4); }
+.concierge-btn svg { width: 28px; height: 28px; }
+.concierge-btn .icon-close { display: none; }
+.concierge-btn.open .icon-chat { display: none; }
+.concierge-btn.open .icon-close { display: block; }
+.concierge-menu {
+  position: absolute; left: 0; bottom: 72px;
+  display: flex; flex-direction: column; gap: 10px;
+  opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
 }
-.wa-float:hover + .wa-float-label { opacity: 1; transform: translateX(0); }
+.concierge-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.concierge-item {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--white);
+  white-space: nowrap; font-family: var(--font-c); font-size: 14px; font-weight: 600;
+}
+.concierge-icon {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.concierge-icon svg { width: 24px; height: 24px; }
+.concierge-icon.ci-chat { background: #0078D4; color: #fff; }
+.concierge-icon.ci-wa { background: #25D366; color: #fff; }
+.concierge-icon.ci-email { background: #EA4335; color: #fff; }
+.concierge-label {
+  background: var(--bg3); border: 1px solid var(--border2); border-radius: 20px;
+  padding: 6px 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
 @media (max-width: 600px) {
-  .wa-float { width: 52px; height: 52px; left: 16px; bottom: 16px; }
-  .wa-float-label { display: none; }
+  .concierge-wrap { left: 16px; bottom: 16px; }
+  .concierge-btn { width: 52px; height: 52px; }
+  .concierge-label { display: none; }
 }
 .btn-whatsapp {
   width: 100%; background: #25D366; color: #fff;
