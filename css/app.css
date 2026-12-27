@@ -1484,7 +1484,7 @@ html { overflow-x: hidden; }
 .cat-card > *:not(.card-seo-link), .guide-card > *:not(.card-seo-link), .brand-card > *:not(.card-seo-link), .part-cat-card > *:not(.card-seo-link), .product-card > *:not(.card-seo-link) { position: relative; z-index: 2; }
 
 /* ── CONCIERGE BUTTON ── */
-.concierge-wrap { position: fixed; left: 20px; bottom: 20px; z-index: 900; }
+.concierge-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 900; }
 .concierge-btn {
   width: 58px; height: 58px; border-radius: 50%;
   background: var(--volt); color: var(--bg1);
@@ -1499,7 +1499,7 @@ html { overflow-x: hidden; }
 .concierge-btn.open .icon-chat { display: none; }
 .concierge-btn.open .icon-close { display: block; }
 .concierge-menu {
-  position: absolute; left: 0; bottom: 72px;
+  position: absolute; right: 0; bottom: 72px;
   display: flex; flex-direction: column; gap: 10px;
   opacity: 0; pointer-events: none; transform: translateY(10px);
   transition: opacity 0.2s, transform 0.2s;
@@ -1525,7 +1525,7 @@ html { overflow-x: hidden; }
   padding: 6px 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
 }
 @media (max-width: 600px) {
-  .concierge-wrap { left: 16px; bottom: 16px; }
+  .concierge-wrap { right: 16px; bottom: 16px; }
   .concierge-btn { width: 52px; height: 52px; }
   .concierge-label { display: none; }
 }

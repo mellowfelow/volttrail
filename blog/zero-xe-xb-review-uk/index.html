@@ -109,7 +109,9 @@ src="https://www.facebook.com/tr?id=885909734522788&ev=PageView&noscript=1"/></n
 <!-- Preconnect for performance -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="dns-prefetch" href="https://connect.facebook.net">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/css/app.css">
 <script src="/js/webmcp.js" defer></script>
 <!--Tawk.to loaded on-demand via concierge button-->
@@ -3378,7 +3380,7 @@ src="https://www.facebook.com/tr?id=885909734522788&ev=PageView&noscript=1"/></n
 <script>
 var _tawkLoaded=false;
 function toggleConcierge(){var b=document.querySelector('.concierge-btn'),m=document.getElementById('concierge-menu');b.classList.toggle('open');m.classList.toggle('open')}
-function openTawkChat(){if(!_tawkLoaded){_tawkLoaded=true;var Tawk_API=window.Tawk_API||{};Tawk_API.onLoad=function(){Tawk_API.maximize()};window.Tawk_API=Tawk_API;var s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/6a5eb5854693711d483c2fd5/1ju0va4si';s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}else if(window.Tawk_API&&window.Tawk_API.maximize){window.Tawk_API.maximize()}toggleConcierge()}
+function openTawkChat(){if(!_tawkLoaded){_tawkLoaded=true;var Tawk_API=window.Tawk_API||{};Tawk_API.onLoad=function(){Tawk_API.maximize()};Tawk_API.onChatMinimized=function(){var b=document.querySelector('.concierge-btn'),m=document.getElementById('concierge-menu');if(b&&!b.classList.contains('open')){b.classList.add('open');m.classList.add('open')}};window.Tawk_API=Tawk_API;var s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/6a5eb5854693711d483c2fd5/1ju0va4si';s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}else if(window.Tawk_API&&window.Tawk_API.maximize){window.Tawk_API.maximize()}toggleConcierge()}
 document.addEventListener('click',function(e){var w=document.getElementById('concierge');if(w&&!w.contains(e.target)){var b=document.querySelector('.concierge-btn'),m=document.getElementById('concierge-menu');if(b&&b.classList.contains('open')){b.classList.remove('open');m.classList.remove('open')}}});
 </script>
 <!-- ── CART SIDE PANEL ── -->
