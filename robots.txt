@@ -1,6 +1,6 @@
 # VoltTrail robots.txt
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Disallow: /cart
 Disallow: /checkout
@@ -27,7 +27,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot

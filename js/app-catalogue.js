@@ -876,7 +876,6 @@ const SITE_ORIGIN = 'https://volttrail.org';
 // ⚠ REPLACE WITH YOUR WHATSAPP NUMBER — international format, digits only, no + or spaces.
 // Example for UK: '447700900000'  (44 = UK, then the number without the leading 0)
 const WHATSAPP_NUMBER = '447838207659';
-const FINCRA_PAYMENT_LINK = 'https://l.fincra.com/4Sf';
 const ROUTES = {
   'blog':            { path:'/blog/',                              title:"VoltTrail Blog — Electric Dirt Bike & Quad Guides UK", desc:"Reviews, buying guides and legal advice for electric dirt bike and electric quad bike owners in the UK." },
   'home':                  { path: '/',                                                 title: 'Electric Dirt Bikes UK 2026 | Sur-Ron, Talaria, Stark Varg',                  desc: 'Electric dirt bikes UK \u2014 Sur-Ron, Talaria, Stark Varg, KTM & Revvi. Adult, kids and road-legal electric dirt bikes. Free UK delivery, pay in 4. Shop now.' },
