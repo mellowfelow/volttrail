@@ -643,23 +643,24 @@ function _fmtDate(ts) {
 function _buildPreviewHtml(heading, intro, rows, ctaLabel, ctaHref) {
   var rowsHtml = (rows||[]).filter(function(r){ return r.value || r.html; }).map(function(r) {
     return '<tr>' +
-      '<td style="padding:10px 0;border-bottom:1px solid #2A2A2A;font-family:Courier New,Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#AAFF00;vertical-align:top;width:150px;">' + _esc(r.label) + '</td>' +
-      '<td style="padding:10px 0 10px 16px;border-bottom:1px solid #2A2A2A;font-family:' + (r.mono ? 'Courier New,Courier,monospace' : 'Arial,Helvetica,sans-serif') + ';font-size:14px;line-height:1.55;color:#E0E0E0;">' +
+      '<td style="padding:12px 14px;border-bottom:1px solid #E8E8E8;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1A1A1A;vertical-align:top;width:120px;background:#F7F7F7;">' + _esc(r.label) + '</td>' +
+      '<td style="padding:12px 14px;border-bottom:1px solid #E8E8E8;font-family:' + (r.mono ? 'Courier New,Courier,monospace' : 'Arial,Helvetica,sans-serif') + ';font-size:14px;line-height:1.6;color:#333333;word-break:break-word;">' +
       (r.html ? r.html : _esc(r.value||'').replace(/\n/g,'<br>')) + '</td></tr>';
   }).join('');
-  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + _esc(heading) + '</title></head>' +
-    '<body style="margin:0;padding:0;background:#0A0A0A;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;"><tr><td align="center" style="padding:32px 16px;">' +
-    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#141414;border-radius:16px;overflow:hidden;border:1px solid #2A2A2A;">' +
-    '<tr><td style="background:#1A1A1A;padding:28px 32px;border-bottom:1px solid #2A2A2A;">' +
+  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + _esc(heading) + '</title>' +
+    '<style>@media only screen and (max-width:480px){.vt-label-cell{display:block!important;width:100%!important;padding-bottom:4px!important;border-bottom:0!important}.vt-value-cell{display:block!important;width:100%!important;padding-top:0!important}}</style></head>' +
+    '<body style="margin:0;padding:0;background:#F4F4F4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F4;"><tr><td align="center" style="padding:32px 16px;">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">' +
+    '<tr><td style="background:#1A1A1A;padding:24px 32px;">' +
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#AAFF00;">&#9889; VoltTrail</div>' +
-    '<div style="font-family:Courier New,Courier,monospace;font-size:11px;color:#666;margin-top:6px;">The UK&apos;s Electric Off-Road Specialists &middot; volttrail.org</div>' +
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#999;margin-top:4px;">The UK&apos;s Electric Off-Road Specialists &middot; volttrail.org</div>' +
     '</td></tr><tr><td style="padding:32px;">' +
-    '<h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;">' + _esc(heading) + '</h1>' +
-    (intro ? '<p style="margin:0 0 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#999;">' + _esc(intro) + '</p>' : '') +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rowsHtml + '</table>' +
-    (ctaHref ? '<a href="' + _esc(ctaHref) + '" style="display:inline-block;margin-top:24px;background:#AAFF00;color:#0A0A0A;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;padding:14px 26px;border-radius:10px;">' + _esc(ctaLabel||'Contact Us') + '</a>' : '') +
-    '</td></tr><tr><td style="background:#1A1A1A;padding:20px 32px;border-top:1px solid #2A2A2A;">' +
-    '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#666;">VoltTrail &middot; contact@volttrail.org<br>+44 7638 207659 &middot; WhatsApp +44 7638 207659</p>' +
+    '<h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;color:#1A1A1A;">' + _esc(heading) + '</h1>' +
+    (intro ? '<p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#666;">' + _esc(intro) + '</p>' : '') +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E8E8E8;border-radius:8px;overflow:hidden;">' + rowsHtml + '</table>' +
+    (ctaHref ? '<a href="' + _esc(ctaHref) + '" style="display:inline-block;margin-top:24px;background:#1A1A1A;color:#AAFF00;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;padding:14px 26px;border-radius:8px;">' + _esc(ctaLabel||'Contact Us') + '</a>' : '') +
+    '</td></tr><tr><td style="background:#F7F7F7;padding:20px 32px;border-top:1px solid #E8E8E8;">' +
+    '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#999;">VoltTrail &middot; contact@volttrail.org<br>+44 7838 207659 &middot; WhatsApp +44 7838 207659</p>' +
     '</td></tr></table></td></tr></table></body></html>';
 }
 
@@ -669,7 +670,7 @@ function _paymentTermsLines(orderId) {
   return [
     'Complete payment within 48 hours to confirm this order.',
     'Use your order number — ' + ref + ' — as the payment reference/description.',
-    'Once paid, send a screenshot of the completed payment to contact@volttrail.org or WhatsApp +44 7638 207659 for confirmation.',
+    'Once paid, send a screenshot of the completed payment to contact@volttrail.org or WhatsApp +44 7838 207659 for confirmation.',
   ];
 }
 function _paymentTermsHtml(orderId) {
@@ -677,9 +678,9 @@ function _paymentTermsHtml(orderId) {
   var pts = [
     'Complete payment within <strong>48 hours</strong> to confirm this order.',
     'Use your order number — <strong>' + ref + '</strong> — as the payment reference/description.',
-    'Once paid, send a screenshot of the completed payment to <a href="mailto:contact@volttrail.org" style="color:#AAFF00;font-weight:700;text-decoration:underline;">contact@volttrail.org</a> or WhatsApp <a href="https://wa.me/447638207659" style="color:#AAFF00;font-weight:700;text-decoration:underline;">+44\u00a07638\u00a0207659</a> for confirmation.',
+    'Once paid, send a screenshot of the completed payment to <a href="mailto:contact@volttrail.org" style="color:#1A1A1A;font-weight:700;text-decoration:underline;">contact@volttrail.org</a> or WhatsApp <a href="https://wa.me/447838207659" style="color:#1A1A1A;font-weight:700;text-decoration:underline;">+44\u00a07838\u00a0207659</a> for confirmation.',
   ];
-  return '<ul style="margin:8px 0;padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#999;line-height:1.8;">' +
+  return '<ul style="margin:8px 0;padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#555;line-height:1.8;">' +
     pts.map(function(t){ return '<li style="margin-bottom:6px;">' + t + '</li>'; }).join('') + '</ul>';
 }
 
@@ -750,14 +751,14 @@ function _renderPaymentForm() {
   out += '<p style="color:var(--muted);font-size:12px;margin-bottom:20px">Fill in the details, review the preview below, then send.</p>';
   out += '<div style="' + SS + '">';
 
-  out += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">';
+  out += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">';
   out += '<div><label style="' + LS + '">Order #</label><input id="pf-order" class="form-input" style="' + IS + '" value="' + _esc(f.orderId) + '" oninput="_payForm.orderId=this.value;_updatePaymentPreview()"></div>';
   out += '<div><label style="' + LS + '">Amount Due</label><input id="pf-amount" class="form-input" style="' + IS + '" value="' + _esc(f.amount) + '" placeholder="e.g. \u00a31,299" oninput="_payForm.amount=this.value;_updatePaymentPreview()"></div>';
   out += '</div>';
 
   out += '<div style="margin-bottom:14px"><label style="' + LS + '">Customer Name</label><input id="pf-name" class="form-input" style="' + IS + '" value="' + _esc(f.name) + '" oninput="_payForm.name=this.value;_updatePaymentPreview()"></div>';
 
-  out += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">';
+  out += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">';
   out += '<div><label style="' + LS + '">Customer Email *</label><input id="pf-email" type="email" class="form-input" style="' + IS + '" value="' + _esc(f.email) + '" oninput="_payForm.email=this.value"></div>';
   out += '<div><label style="' + LS + '">Customer Phone</label><input id="pf-phone" type="tel" class="form-input" style="' + IS + '" value="' + _esc(f.phone) + '" placeholder="+44 7xxx xxxxxx" oninput="_payForm.phone=this.value"></div>';
   out += '</div>';
@@ -815,7 +816,7 @@ function _renderPaymentForm() {
   out += '<div style="border:1px solid var(--border);border-radius:12px;background:#0d1117;padding:16px;margin-bottom:12px">';
   out += '<pre id="wa-preview" style="margin:0;font-family:Arial,sans-serif;font-size:13px;color:#E9EDEF;white-space:pre-wrap;line-height:1.55"></pre>';
   out += '</div>';
-  out += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">';
+  out += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:8px">';
   out += '<button type="button" class="btn-outline" onclick="adminCopyWaMessage()" style="justify-content:center;font-size:13px"><span id="wa-copy-label">Copy Message</span></button>';
   out += '<button type="button" class="btn-primary" style="justify-content:center;font-size:13px;background:#25D366;border-color:#25D366;color:#000" onclick="adminSendWhatsApp()">';
   out += '<svg style="width:16px;height:16px;margin-right:6px;flex-shrink:0;vertical-align:middle" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.586-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.179.183-.077.359.101.176.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.13.332.202.043.073.043.419-.101.824z"/></svg>';

@@ -17,9 +17,9 @@ function paymentTermsHtml(orderId) {
   const points = [
     'Complete payment within <strong>48 hours</strong> to confirm this order.',
     `Use your order number — <strong>${ref}</strong> — as the payment reference/description.`,
-    `Once paid, send a screenshot of the completed payment to <a href="mailto:${CONTACT.email}" style="color:#AAFF00;font-weight:700;text-decoration:underline;">${CONTACT.email}</a> or WhatsApp <a href="${waLink}" style="color:#AAFF00;font-weight:700;text-decoration:underline;">${CONTACT.whatsapp}</a> for confirmation.`,
+    `Once paid, send a screenshot of the completed payment to <a href="mailto:${CONTACT.email}" style="color:#1A1A1A;font-weight:700;text-decoration:underline;">${CONTACT.email}</a> or WhatsApp <a href="${waLink}" style="color:#1A1A1A;font-weight:700;text-decoration:underline;">${CONTACT.whatsapp}</a> for confirmation.`,
   ];
-  return '<ul style="margin:8px 0;padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#999;line-height:1.8;">' +
+  return '<ul style="margin:8px 0;padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#555;line-height:1.8;">' +
     points.map((t) => `<li style="margin-bottom:6px;">${t}</li>`).join('') + '</ul>';
 }
 
